@@ -179,35 +179,102 @@
             .print-table th, .print-table td { border: 1px solid #cbd5e0; padding: 8px; text-align: left; }
             .print-table th { background-color: #e2e8f0; }
         }
-    </style>
+    @media screen {
+*{box-sizing:border-box}
+body{--bg-color:#f4f7fb;--text-color:#162945;--border-color:#d7e0ed;--bloq-bg:#edf1f7;--bloq-border:#dae2ee;--bloq-text:#586982;--disp-bg:#fff;--disp-border:#89b7fc;--disp-clave:#175aca;--disp-text:#102e54;--aprob-bg:#dcf8ef;--aprob-border:#54c6aa;--aprob-text:#08634e;padding:0 3vw 24px}
+body.dark-mode{--bg-color:#0d1727;--box-bg:#18263b;--text-color:#edf4ff;--border-color:#34455d;--bloq-bg:#172336;--bloq-border:#2b3b51;--bloq-text:#abbdd5;--disp-bg:#183455;--disp-border:#468ce2;--disp-clave:#91c5ff;--disp-text:white;--aprob-bg:#103b37;--aprob-border:#278876;--aprob-text:#92f4d5;color-scheme:dark}
+header,.controls,.nav,.stats,.brand,.arrows{display:flex;align-items:center;gap:10px}
+header,.nav{justify-content:space-between}
+header{height:68px}
+.brand{font-weight:800;letter-spacing:1px;font-size:14px}
+.brand img{height:42px;border-radius:6px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#102443,#163f78);padding:25px 32px;border-radius:19px;color:white}
+.routes{position:absolute;right:0;top:0;height:100%;z-index:-1}
+small{font-size:11px;letter-spacing:2px;font-weight:700;color:#79ecdc}
+h1{color:white;text-align:left;font-size:clamp(24px,3vw,36px);letter-spacing:-1px;margin:5px 0 22px;max-width:none}
+.stats{font-size:13px;color:#d2e2fa;gap:30px}
+.stats b{display:block;font-size:19px;color:white;margin-top:3px}
+.stats>div+div{padding-left:26px;border-left:1px solid #ffffff40}
+.advance{width:30%;max-width:390px}
+strong{float:right;color:white}
+.track{background:#ffffff30;height:8px;margin-top:12px;border-radius:9px;overflow:hidden}
+#progress{background:#54e6cc;height:100%;transition:width .3s}
+button,.buscador{background:var(--box-bg);color:var(--text-color);border:1px solid var(--border-color);border-radius:10px;font:600 14px 'Segoe UI',sans-serif;padding:0 16px;height:40px}
+button:hover,.btn-danger:hover{background:var(--bloq-bg);border-color:#80a6da}
+.btn-pdf{background:#215fce;color:white;border-color:transparent}
+.btn-pdf:hover{background:#13499e}
+.btn-danger{color:#bf3446}
+.dark-mode .btn-danger{color:#ffa7ae}
+.controls{margin:22px 0 12px;flex-wrap:wrap}
+.buscador{width:min(420px,45%);margin-right:auto;font-weight:400}
+.leyenda{margin:0;flex-wrap:wrap;justify-content:start;font-size:13px;gap:10px 20px}
+.leyenda span:before{content:'';display:inline-block;background:#2873ee;border-radius:50%;width:9px;height:9px;margin-right:7px}
+.leyenda span:nth-child(2):before{background:#15a484}
+.leyenda span:nth-child(3):before{background:#97a6ba}
+.leyenda span:last-child:before{display:none}
+.arrows button{height:34px;padding:0 12px;font-size:18px}
+.scroll-wrapper{margin-top:10px;scrollbar-color:#94a7c1 transparent}
+.malla-container{gap:12px}
+.semestre{width:clamp(174px,14.7vw,222px);min-width:0;padding:2px 0}
+.semestre-titulo,.semestre-promedio{background:var(--box-bg);color:var(--text-color);border:1px solid var(--border-color);border-radius:10px;font-size:14px}
+.semestre-titulo{border-top:3px solid #377adf}
+.ramo{border-width:1px;border-radius:12px;min-height:119px;align-items:start;justify-content:start;text-align:left;padding:13px 12px 29px;font-size:14px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.ramo.disponible,.ramo.aprobado{box-shadow:inset 4px 0 var(--disp-clave),0 3px 6px #17376009}
+.ramo.aprobado{box-shadow:inset 4px 0 #17aa88}
+.ramo:hover{border-color:#508cee}
+.ramo .clave{font-size:12px;letter-spacing:.5px;margin-bottom:7px}
+.estrella-etiqueta{left:auto;right:6px;top:4px;padding:4px;color:#96a6be}
+.creditos{bottom:9px;right:12px;font-size:11px;opacity:1}
+.ramo.aprobado span:not(.estrella-etiqueta),.ramo.aprobado .select-optativa{text-decoration:none}
+.ramo.aprobado .clave:before{content:'✓ '}
+.input-nota{position:absolute;bottom:5px;left:12px;width:62px}
+@media(max-width:1050px){.routes{opacity:.19}}
+@media(max-width:680px){
+body{padding:0 14px}
+.hero{padding:19px}
+.stats{flex-wrap:wrap;gap:15px}
+.advance{width:100%;max-width:none}
+.stats>div+div{padding:0;border:none;flex:1}
+.buscador{width:100%}
+.controls button{flex:1;padding:0 5px}
+.leyenda{display:grid;grid-template-columns:auto auto;font-size:12px;gap:6px 10px}
+.arrows{gap:4px}.arrows button{padding:0 7px}
+.semestre{width: min(68vw,210px)}
+}
+}</style>
 </head>
 <body>
 
     <div class="no-print">
-        <div class="header-section">
-            <img src="logo.jpg" alt="Logo CEIT PUCV" class="logo-ceit">
-            <h1>Malla Interactiva - Ingeniería Civil en Transporte</h1>
-            <div class="progreso-container">
-                Créditos Aprobados: <span id="contador-creditos">0</span> de 217 (<span id="porcentaje-carrera">0.00</span>%) &nbsp;|&nbsp; 
-                PPA General: <span id="ppa-general">-</span>
-            </div>
-        </div>
-        
-        <div class="controles-superiores">
-            <input type="text" class="buscador" id="buscador" placeholder="Buscar asignatura (ej. Física)..." onkeyup="buscarRamo()">
-            <button onclick="toggleDarkMode()" id="btn-theme">🌙 Modo Oscuro</button>
-            <button class="btn-pdf" onclick="exportarPDF()">📄 Exportar a PDF</button>
-            <button class="btn-danger" onclick="resetearMalla()">🔄 Reiniciar</button>
-        </div>
-
-        <div class="leyenda">
-            <div class="item-leyenda"><div class="caja-color" style="background: var(--aprob-bg); border-color: var(--aprob-border);"></div> Aprobado</div>
-            <div class="item-leyenda"><div class="caja-color" style="background: var(--disp-bg); border-color: var(--disp-border);"></div> Disponible</div>
-            <div class="item-leyenda"><div class="caja-color" style="background: var(--bloq-bg); border-color: var(--bloq-border);"></div> Bloqueado</div>
-            <div class="item-leyenda"><span>⭐ Etiquetado (Ayudantía/Destacado)</span></div>
-        </div>
-
-        <div class="scroll-wrapper">
+        <header>
+<div class="brand"><img src="logo.jpg" alt="CEIT" onerror="this.hidden=true">PUCV　/　CEIT</div>
+<button onclick="toggleDarkMode()" id="btn-theme">☾ Modo oscuro</button>
+</header>
+<section class="hero">
+<svg class="routes" viewBox="0 0 410 210" fill="none" stroke-width="6" aria-hidden="true">
+<path stroke="#4777bd" d="M10 230 L180 60 H280 L370 -30 M240 230 L350 120 H430"/>
+<path stroke="#45ddcc" d="M60 -20 L160 80 H250 L410 240"/>
+<path stroke="#ffc767" d="M100 230 L250 80 H420"/>
+<g stroke="#102950" fill="white" stroke-width="4"><circle cx="160" cy="80" r="9"/><circle cx="250" cy="80" r="10"/><circle cx="325" cy="80" r="7"/><circle cx="305" cy="135" r="7"/><circle cx="180" cy="150" r="7"/><circle cx="110" cy="30" r="7"/></g>
+</svg>
+<small>MALLA INTERACTIVA</small>
+<h1>Ingeniería Civil en Transporte</h1>
+<div class="stats">
+<div class="advance">Avance de carrera <strong><span id="porcentaje-carrera">0</span>%</strong><div class="track"><div id="progress"></div></div></div>
+<div>Créditos aprobados<b><span id="contador-creditos">0</span> / 217</b></div>
+<div>PPA general<b id="ppa-general">–</b></div>
+</div></section>
+<div class="controls">
+<input type="search" class="buscador" id="buscador" aria-label="Buscar por nombre o clave" placeholder="Buscar por nombre o clave" oninput="buscarRamo()">
+<button class="btn-pdf" onclick="exportarPDF()">↓　Exportar PDF</button>
+<button class="btn-danger" onclick="resetearMalla()">↻　Reiniciar</button>
+</div>
+<div class="nav">
+<div class="leyenda">
+<span>Disponible</span><span>Aprobado</span><span>Bloqueado</span><span>★ Destacado</span>
+</div>
+<div class="arrows"><button aria-label="Semestre anterior" onclick="desplazar(-1)">←</button>
+<button aria-label="Semestre siguiente" onclick="desplazar(1)">→</button></div></div><div class="scroll-wrapper">
             <div class="malla-container" id="malla">
                 <svg id="svg-lines">
                     <defs>
@@ -327,12 +394,12 @@
         const numSemestres = 11;
 
         // Inicializar tema
-        if(isDark) { document.body.classList.add('dark-mode'); document.getElementById('btn-theme').innerText = "☀️ Modo Claro"; }
+        if(isDark) { document.body.classList.add('dark-mode'); document.getElementById('btn-theme').innerText = "☼ Modo claro"; }
 
         function toggleDarkMode() {
             isDark = !isDark;
             document.body.classList.toggle('dark-mode', isDark);
-            document.getElementById('btn-theme').innerText = isDark ? "☀️ Modo Claro" : "🌙 Modo Oscuro";
+            document.getElementById('btn-theme').innerText = isDark ? "☼ Modo claro" : "☾ Modo oscuro";
             localStorage.setItem('malla-transporte-darkmode', JSON.stringify(isDark));
         }
 
@@ -504,6 +571,7 @@
             });
             
             document.getElementById('contador-creditos').innerText = totalCreditos;
+            document.getElementById('progress').style.width = Math.min(100,totalCreditos*100/217)+'%';
             document.getElementById('porcentaje-carrera').innerText = ((totalCreditos / 217) * 100).toFixed(2);
 
             for (let i = 1; i <= numSemestres; i++) {
@@ -572,6 +640,11 @@
             actualizarEstados();
         }
 
+        function desplazar(sentido) {
+            const area = document.querySelector('.scroll-wrapper');
+            const cols = area.querySelectorAll('.semestre');
+            area.scrollBy({left: sentido * (cols[1].offsetLeft - cols[0].offsetLeft), behavior:'smooth'});
+        }
         function buscarRamo() {
             let texto = document.getElementById('buscador').value.toLowerCase();
             document.querySelectorAll('.ramo').forEach(el => {
@@ -694,7 +767,7 @@
         function resetearMalla() {
             if(confirm("¿Estás seguro de que quieres reiniciar tu malla? Esto borrará tus ramos, notas, etiquetas y posiciones.")){
                 aprobados = []; eleccionesOptativas = {}; notas = {}; semestresModificados = {}; etiquetas = {};
-                localStorage.clear();
+                Object.keys(localStorage).filter(key => key.startsWith('malla-transporte-')).forEach(key => localStorage.removeItem(key));
                 localStorage.setItem('malla-transporte-darkmode', JSON.stringify(isDark)); // Mantener modo actual
                 generarMalla(); 
             }
@@ -704,3 +777,4 @@
     </script>
 </body>
 </html>
+
